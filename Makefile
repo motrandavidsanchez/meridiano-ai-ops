@@ -46,3 +46,7 @@ reset: ## Borra la base y la vuelve a crear desde cero
 .PHONY: psql
 psql: ## Abre psql como administrador
 	$(COMPOSE) exec db psql -U $(POSTGRES_ADMIN_USER) -d $(POSTGRES_DB)
+
+.PHONY: test
+test: .env ## Corre los tests (requiere `make up`)
+	uv run pytest
