@@ -1,0 +1,26 @@
+# Comandos del proyecto. `make help` lista los disponibles.
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+COMPOSE := docker compose --env-file .env -f deploy/compose/docker-compose.yml
+
+# Exporta las variables de .env a los comandos que corren en el host (tests, seed).
+-include .env
+export
+
+.env:
+	cp .env.example .env
+	@echo "Creado .env a partir de .env.example"
+
+.PHONY: help
+help: ## Lista los comandos
+	@grep -hE '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+
+.PHONY: install
+install: ## Instala dependencias de Python con uv
+	uv sync --all-packages
+
+.PHONY: lint
+lint: ## Lint y formato con ruff
+	uv run ruff check .
+	uv run ruff format --check .
