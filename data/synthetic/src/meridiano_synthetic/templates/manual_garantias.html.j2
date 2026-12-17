@@ -1,0 +1,37 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">Área responsable: Soporte · Versión {{ version }} · Vigente desde el {{ effective | date_es }}</p>
+
+<h2>1. Alcance</h2>
+<p>Esta política describe cómo {{ meridiano.name }} gestiona los reclamos por fallas de funcionamiento o defectos de fabricación de los productos que comercializa. Las devoluciones por error de despacho o arrepentimiento se rigen por la Política de devoluciones.</p>
+
+<h2>2. Plazos de garantía</h2>
+<p>El plazo se cuenta desde la fecha de entrega del remito. Para herramientas eléctricas, el plazo depende de la marca y del uso declarado por el cliente al momento de la compra:</p>
+<table>
+  <thead>
+    <tr><th rowspan="2">Categoría</th><th rowspan="2">Marca</th><th colspan="2">Plazo de garantía</th><th rowspan="2">Cobertura</th></tr>
+    <tr><th class="num">Uso hogareño</th><th class="num">Uso profesional</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="3">Herramientas eléctricas</td><td>{{ brands[0] }}</td><td class="num">24 meses</td><td class="num">12 meses</td><td rowspan="3">Motor, electrónica y mecanismos internos. Excluye carbones, mandriles y accesorios.</td></tr>
+    <tr><td>{{ brands[1] }}</td><td class="num">12 meses</td><td class="num">6 meses</td></tr>
+    <tr><td>{{ brands[2] }} y otras</td><td class="num">6 meses</td><td class="num">6 meses</td></tr>
+    <tr><td>Herramientas manuales</td><td>Todas</td><td class="num" colspan="2">12 meses</td><td>Rotura por defecto de material.</td></tr>
+    <tr><td>Medición</td><td>Todas</td><td class="num" colspan="2">6 meses</td><td>Precisión fuera de tolerancia de fábrica.</td></tr>
+    <tr><td>Elementos de protección personal</td><td>Todas</td><td class="num" colspan="2">3 meses</td><td>Defectos de confección. No cubre desgaste por uso.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Exclusiones</h2>
+<p>La garantía no cubre daños por uso indebido, conexión a tensión incorrecta, golpes, humedad, falta de mantenimiento, desgaste normal ni intervenciones de terceros no autorizados. Tampoco cubre consumibles como discos, mechas, hojas de sierra y baterías después de los 6 meses.</p>
+
+<h2>4. Procedimiento</h2>
+<h3>4.1 Recepción del reclamo</h3>
+<p>El cliente informa la falla a Soporte con el número de remito o factura, el número de serie y una descripción. Soporte verifica que el producto esté dentro del plazo y registra el reclamo.</p>
+<h3>4.2 Diagnóstico</h3>
+<p>El producto se envía al servicio técnico autorizado de la marca. El diagnóstico demora hasta 15 días hábiles. Si el servicio técnico determina que la falla está excluida, se informa al cliente el presupuesto de reparación.</p>
+<h3>4.3 Resolución</h3>
+<p>Si la falla está cubierta, se repara el producto sin cargo. Si la reparación no es posible o demora más de 30 días hábiles, se reemplaza por un producto igual o de características equivalentes. Solo cuando no exista reemplazo disponible, Finanzas emite una nota de crédito por el valor facturado.</p>
+<p>Ante fallas repetidas del mismo producto (tres reclamos dentro del período de garantía) el cliente puede optar por el reemplazo directo.</p>
+{% endblock %}

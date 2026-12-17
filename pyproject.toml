@@ -1,0 +1,24 @@
+# Raíz del workspace de uv: no es un paquete, solo agrupa los servicios
+# y las herramientas de desarrollo compartidas.
+[tool.uv.workspace]
+members = ["services/*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["search_api", "meridiano_synthetic"]
+
+[tool.pytest.ini_options]
+testpaths = ["services"]
+addopts = "-ra"

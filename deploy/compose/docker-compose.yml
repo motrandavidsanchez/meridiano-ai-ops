@@ -1,0 +1,36 @@
+# Entorno local de desarrollo (Fases 1–3). Se levanta con `make up`.
+name: meridiano
+
+services:
+  db:
+    # ParadeDB = Postgres 17 + pgvector + pg_search (BM25). Versión fijada.
+    image: paradedb/paradedb:0.28.1-pg17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      APP_DB_USER: ${APP_DB_USER}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Por TCP: durante el init el servidor temporal solo escucha por socket,
+      # así `--wait` no da "healthy" antes de que terminen los scripts de initdb.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # Generador del corpus sintético. Solo corre a pedido: `make corpus`.
+  corpus:
+    build: ../../data/synthetic
+    profiles: ["tools"]
+    volumes:
+      - ../../data/synthetic/output:/out
+
+volumes:
+  pgdata:

@@ -1,0 +1,41 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">Área responsable: Operaciones · Versión {{ version }} · Vigente desde el {{ effective | date_es }}</p>
+
+<h2>1. Objetivo</h2>
+<p>Definir cómo se preparan, despachan y documentan los pedidos de clientes desde el depósito central de {{ meridiano.name }}, ubicado en {{ meridiano.address }}, {{ meridiano.city }}.</p>
+
+<h2>2. Recepción de órdenes</h2>
+<p>Las órdenes aprobadas por Comercial y con crédito validado por Finanzas ingresan a la cola de preparación. Las órdenes ingresadas antes de las {{ cutoff_hour }}:00 se preparan en el día; las posteriores, el día hábil siguiente. Las órdenes retenidas por límite de crédito no ingresan a la cola hasta su liberación.</p>
+
+<h2>3. Preparación</h2>
+<h3>3.1 Picking</h3>
+<p>El preparador recibe la hoja de picking ordenada por ubicación. Cada renglón se escanea al retirarlo de la estantería; el sistema bloquea el cierre si la cantidad escaneada difiere de la pedida.</p>
+<h3>3.2 Faltantes</h3>
+<p>Si un producto no tiene stock suficiente, el preparador registra el faltante y la orden se despacha parcial solo si el cliente lo aceptó en la orden. En caso contrario, queda en espera y Comercial avisa al cliente la fecha estimada.</p>
+<h3>3.3 Embalaje</h3>
+<p>Las herramientas eléctricas se despachan en su caja original. Las fijaciones sueltas se agrupan en cajas rotuladas con el código y la cantidad. Los bultos se identifican con el número de remito y la cantidad total de bultos.</p>
+
+<h2>4. Remitos</h2>
+<h3>4.1 Emisión</h3>
+<p>El remito se emite al cerrar la preparación y detalla código, descripción y cantidad de cada producto despachado, más la cantidad de bultos. No incluye precios. Se imprime por duplicado: el original queda en poder del cliente y el duplicado firmado vuelve al depósito.</p>
+<h3>4.2 Conformidad de entrega</h3>
+<p>Al recibir, el cliente firma el duplicado con aclaración y DNI. Los faltantes o daños visibles deben anotarse en el mismo remito; si no se anotan, la entrega se considera conforme a efectos de la Política de devoluciones.</p>
+<h3>4.3 Archivo</h3>
+<p>El duplicado firmado se digitaliza dentro de las 48 horas y se asocia a la orden. Facturación no emite la factura de una entrega sin remito conformado.</p>
+
+<h2>5. Plazos de entrega por zona</h2>
+<table>
+  <thead><tr><th>Zona</th><th>Frecuencia</th><th class="num">Plazo desde el despacho</th><th>Transporte</th></tr></thead>
+  <tbody>
+    <tr><td>Rosario y Gran Rosario</td><td>Diaria</td><td class="num">24 horas hábiles</td><td>Flota propia</td></tr>
+    <tr><td>Resto de Santa Fe y sur de Córdoba</td><td>Martes y jueves</td><td class="num">48 horas hábiles</td><td>Flota propia</td></tr>
+    <tr><td>AMBA</td><td>Lunes, miércoles y viernes</td><td class="num">48 horas hábiles</td><td>Transporte tercerizado</td></tr>
+    <tr><td>Resto del país</td><td>Según expreso</td><td class="num">72 a 120 horas hábiles</td><td>Expreso a elección del cliente</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Indicadores</h2>
+<p>Operaciones informa mensualmente el porcentaje de órdenes despachadas en el día, el porcentaje de entregas sin observaciones en el remito y la cantidad de devoluciones por error de despacho. La meta de entregas sin observaciones es del 98 %.</p>
+{% endblock %}

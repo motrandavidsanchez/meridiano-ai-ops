@@ -1,0 +1,39 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">Lista {{ number }} · Vigente desde el {{ valid_from | date_es }} · Precios en pesos argentinos, sin IVA</p>
+
+<h2>Condiciones generales</h2>
+<p>Los descuentos por volumen se aplican por renglón según la cantidad de unidades de venta de la misma orden de compra. No se acumulan entre renglones distintos ni con los descuentos pactados en contratos marco, salvo que el contrato lo indique expresamente.</p>
+<p>Las órdenes por un total neto igual o superior a {{ freight_threshold | money }} tienen flete sin cargo dentro del radio de distribución. Los precios pueden modificarse sin previo aviso para clientes sin contrato marco.</p>
+
+<h2>Precios por categoría</h2>
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Categoría</th>
+      <th rowspan="2">Código</th>
+      <th rowspan="2">Descripción</th>
+      <th rowspan="2">Unidad de venta</th>
+      <th rowspan="2" class="num">Precio de lista</th>
+      <th colspan="3">Descuento por volumen</th>
+    </tr>
+    <tr><th class="num">1 a 9</th><th class="num">10 a 49</th><th class="num">50 o más</th></tr>
+  </thead>
+  <tbody>
+  {% for category, products in by_category.items() %}
+    {% for p in products %}
+    <tr>
+      {% if loop.first %}<td rowspan="{{ products | length }}"><strong>{{ category }}</strong></td>{% endif %}
+      <td>{{ p.code }}</td>
+      <td>{{ p.description }}</td>
+      <td>{{ p.unit }}</td>
+      <td class="num">{{ p.list_price | money }}</td>
+      {% for d in p.discounts %}<td class="num">{{ d | pct if d else "—" }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+<p class="note">«—» indica que el producto no tiene descuento en ese tramo. Ante diferencias entre esta lista y el sistema de facturación prevalece el precio del sistema a la fecha de la orden.</p>
+{% endblock %}

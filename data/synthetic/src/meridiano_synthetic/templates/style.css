@@ -1,0 +1,23 @@
+@page {
+  size: A4;
+  margin: 2.2cm 2cm 2.2cm 2cm;
+  @top-left { content: "Distribuidora Meridiano S.A."; font-size: 8pt; color: #666; }
+  @top-right { font-size: 8pt; color: #666; }
+  @bottom-left { content: "Documento sintético: empresa y datos ficticios"; font-size: 7pt; color: #999; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font-size: 8pt; color: #666; }
+}
+html { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 10pt; line-height: 1.45; color: #111; }
+h1 { font-size: 17pt; margin: 0 0 0.3em; }
+h2 { font-size: 12.5pt; margin: 1.4em 0 0.4em; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 10.5pt; margin: 1em 0 0.3em; }
+h2, h3 { break-after: avoid; }
+p { margin: 0.35em 0; text-align: justify; }
+.meta { color: #444; font-size: 9pt; margin-bottom: 1.2em; }
+table { width: 100%; border-collapse: collapse; margin: 0.6em 0 1em; font-size: 8.5pt; }
+th, td { border: 1px solid #888; padding: 3px 5px; vertical-align: top; }
+thead th { background: #e4e8ee; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr { break-inside: avoid; }
+.note { font-size: 8.5pt; color: #333; }
+.signatures { margin-top: 3em; display: flex; justify-content: space-between; }
+.signatures div { width: 45%; border-top: 1px solid #333; padding-top: 4px; font-size: 9pt; }
