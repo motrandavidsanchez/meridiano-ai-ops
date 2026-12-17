@@ -24,3 +24,20 @@ install: ## Instala dependencias de Python con uv
 lint: ## Lint y formato con ruff
 	uv run ruff check .
 	uv run ruff format --check .
+
+.PHONY: up
+up: .env ## Levanta la base (ParadeDB)
+	$(COMPOSE) up -d --wait db
+
+.PHONY: down
+down: ## Detiene los contenedores (conserva los datos)
+	$(COMPOSE) down
+
+.PHONY: reset
+reset: ## Borra la base y la vuelve a crear desde cero
+	$(COMPOSE) down -v
+	$(MAKE) up
+
+.PHONY: psql
+psql: ## Abre psql como administrador
+	$(COMPOSE) exec db psql -U $(POSTGRES_ADMIN_USER) -d $(POSTGRES_DB)
