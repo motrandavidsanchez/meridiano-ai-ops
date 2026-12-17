@@ -54,3 +54,6 @@ Ver "Estructura del repositorio" en `docs/ROADMAP.md`. Resumen: `services/` (un 
 Definidos en `.claude/agents/` (Claude Code) y `.cursor/agents/` (Cursor), con el mismo nombre en ambos:
 
 - **`linkedin-writer`:** redacta los posts de la serie a partir de lo que hay en el repo. Solo se usa cuando se pide explícitamente. Su guía de estilo está en `docs/linkedin/GUIA.md`.
+- **`tutor`:** explica al autor lo que se hizo (commits, archivos, conceptos) a su nivel y guarda cada explicación en `docs/aprendizaje/`, que está fuera de git. Es de solo lectura: no modifica código.
+
+Si cambiás la instrucción de un subagente, actualizá las dos versiones (`.claude/agents/` y `.cursor/agents/`).

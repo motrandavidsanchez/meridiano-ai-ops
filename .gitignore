@@ -21,3 +21,6 @@ dist/
 # Editores / SO
 .DS_Store
 .idea/
+
+# Cuaderno de aprendizaje personal (lo escribe el subagente tutor)
+docs/aprendizaje/
