@@ -26,8 +26,13 @@ lint: ## Lint y formato con ruff
 	uv run ruff format --check .
 
 .PHONY: up
-up: .env ## Levanta la base (ParadeDB)
+up: .env ## Levanta la base (ParadeDB) y aplica migraciones
 	$(COMPOSE) up -d --wait db
+	$(MAKE) migrate
+
+.PHONY: migrate
+migrate: ## Aplica las migraciones SQL pendientes
+	uv run python -m search_api.migrate
 
 .PHONY: down
 down: ## Detiene los contenedores (conserva los datos)
