@@ -1,0 +1,66 @@
+{% extends "base.html.j2" %}
+{% set buyer = other if kind == "cliente" else meridiano %}
+{% set seller = meridiano if kind == "cliente" else other %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">Contrato N.º {{ number }} · Firmado en Rosario el {{ signed | date_es }}</p>
+
+<p>Entre <strong>{{ seller.name }}</strong>, CUIT {{ seller.cuit }}, con domicilio en {{ seller.address }}, {{ seller.city }}, representada por {{ seller.representative }} en su carácter de {{ seller.role }} (en adelante, «el Proveedor»), y <strong>{{ buyer.name }}</strong>, CUIT {{ buyer.cuit }}, con domicilio en {{ buyer.address }}, {{ buyer.city }}, representada por {{ buyer.representative }} en su carácter de {{ buyer.role }} (en adelante, «el Cliente»), convienen celebrar el presente contrato marco, sujeto a las siguientes cláusulas.</p>
+
+<h2>1. Objeto</h2>
+<p>El presente contrato regula las condiciones generales bajo las cuales el Proveedor suministrará al Cliente insumos industriales y artículos de ferretería de las líneas detalladas en el Anexo I. Cada compra se instrumentará mediante una orden de compra que hará referencia a este contrato y que, una vez aceptada, quedará sujeta a sus términos.</p>
+<p>Las órdenes de compra no podrán modificar las condiciones aquí pactadas salvo acuerdo expreso y por escrito de ambas partes.</p>
+
+<h2>2. Vigencia</h2>
+<p>El contrato tendrá una vigencia de {{ term_months }} meses contados desde la fecha de firma. Se renovará automáticamente por períodos iguales salvo que alguna de las partes comunique su voluntad de no renovarlo con una anticipación mínima de {{ notice_days }} días corridos al vencimiento.</p>
+
+<h2>3. Precios y actualización</h2>
+<p>Los precios aplicables serán los de la lista de precios vigente del Proveedor al momento de aceptar cada orden de compra, con los descuentos por línea de producto establecidos en el Anexo I. Los precios no incluyen IVA.</p>
+<p>El Proveedor podrá actualizar su lista de precios notificando al Cliente con {{ price_update_days }} días corridos de anticipación. Las órdenes aceptadas antes de la entrada en vigencia de la nueva lista se facturarán a los precios anteriores.</p>
+
+<h2>4. Condiciones de pago</h2>
+<p>Las facturas se abonarán a los <strong>{{ payment_days }} días</strong> corridos de la fecha de emisión, mediante transferencia bancaria a la cuenta que el Proveedor indique por escrito.</p>
+<p>Los pagos realizados dentro de los {{ early_payment_days }} días de emitida la factura gozarán de un descuento por pronto pago del {{ early_payment_discount | pct }} sobre el importe neto.</p>
+
+<h2>5. Límite de crédito</h2>
+<p>El Proveedor otorga al Cliente un límite de crédito de <strong>{{ credit_limit | money }}</strong>. Las órdenes que, sumadas al saldo pendiente de pago, superen dicho límite podrán ser retenidas hasta su regularización. El Proveedor podrá revisar el límite en forma semestral en función del comportamiento de pago del Cliente.</p>
+
+<h2>6. Entregas</h2>
+<p>Las entregas se realizarán en el domicilio del Cliente o en el lugar que este indique dentro del radio de distribución del Proveedor, en un plazo máximo de {{ delivery_hours }} horas hábiles desde la aceptación de la orden, salvo los plazos específicos por línea indicados en el Anexo I. Cada entrega irá acompañada del remito correspondiente, que el Cliente deberá firmar al recibir la mercadería.</p>
+<p>Los faltantes o daños visibles deberán dejarse asentados en el remito al momento de la recepción. Los vicios ocultos se rigen por la política de garantías del Proveedor.</p>
+
+<h2>7. Mora e intereses</h2>
+<p>La falta de pago en término producirá la mora de pleno derecho, sin necesidad de interpelación previa. Los importes adeudados devengarán un interés punitorio del {{ late_interest | pct }} mensual sobre saldos, desde la fecha de vencimiento hasta el efectivo pago.</p>
+<p>Si la mora se extendiera por más de 30 días, el Proveedor podrá suspender las entregas pendientes hasta la cancelación total de la deuda.</p>
+
+<h2>8. Garantía</h2>
+<p>Los productos se entregan con la garantía del fabricante y conforme a la política de garantías vigente del Proveedor, que el Cliente declara conocer. Las devoluciones se rigen por la política de devoluciones del Proveedor.</p>
+
+<h2>9. Confidencialidad</h2>
+<p>Las partes se obligan a mantener en reserva las condiciones comerciales de este contrato y toda información a la que accedan con motivo de su ejecución, durante su vigencia y por dos años posteriores a su finalización.</p>
+
+<h2>10. Rescisión</h2>
+<p>Cualquiera de las partes podrá rescindir el contrato sin expresión de causa notificando a la otra con {{ notice_days }} días corridos de anticipación, sin que ello genere derecho a indemnización. Las órdenes aceptadas a la fecha de la notificación deberán cumplirse en sus términos.</p>
+<p>El incumplimiento grave de cualquiera de las obligaciones habilitará a la parte cumplidora a resolver el contrato previa intimación fehaciente por 15 días.</p>
+
+<h2>11. Jurisdicción</h2>
+<p>Para toda controversia derivada de este contrato, las partes se someten a la jurisdicción de los tribunales ordinarios de {{ jurisdiction }}, con renuncia a cualquier otro fuero.</p>
+
+<h2>Anexo I: Condiciones comerciales por línea de producto</h2>
+<table>
+  <thead>
+    <tr><th>Línea de producto</th><th class="num">Descuento sobre lista</th><th class="num">Pedido mínimo</th><th class="num">Plazo de entrega</th></tr>
+  </thead>
+  <tbody>
+  {% for c in conditions %}
+    <tr><td>{{ c.line }}</td><td class="num">{{ c.discount | pct }}</td><td class="num">{{ c.min_order | money }}</td><td class="num">{{ c.lead_days }} días hábiles</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="note">Los descuentos del Anexo I no son acumulables con promociones vigentes ni con los descuentos por volumen de la lista de precios, salvo indicación expresa.</p>
+
+<div class="signatures">
+  <div>{{ seller.representative }}<br>{{ seller.role }}, {{ seller.name }}</div>
+  <div>{{ buyer.representative }}<br>{{ buyer.role }}, {{ buyer.name }}</div>
+</div>
+{% endblock %}

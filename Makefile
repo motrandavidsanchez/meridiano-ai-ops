@@ -50,3 +50,12 @@ psql: ## Abre psql como administrador
 .PHONY: test
 test: .env ## Corre los tests (requiere `make up`)
 	uv run pytest
+
+.PHONY: corpus
+corpus: .env ## Genera los PDFs sintéticos en data/synthetic/output (en contenedor)
+	mkdir -p data/synthetic/output
+	$(COMPOSE) run --rm --build --user $$(id -u):$$(id -g) corpus
+
+.PHONY: seed
+seed: corpus ## Genera el corpus y carga los documentos en la base
+	uv run python -m search_api.seed data/synthetic/output

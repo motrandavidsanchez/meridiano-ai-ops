@@ -7,6 +7,9 @@
 .claude/settings.local.json
 CLAUDE.local.md
 
+# Corpus sintético generado (se reproduce con `make corpus`)
+data/synthetic/output/
+
 # Python
 __pycache__/
 *.pyc

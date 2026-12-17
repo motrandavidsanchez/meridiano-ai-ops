@@ -25,5 +25,12 @@ services:
       retries: 30
     restart: unless-stopped
 
+  # Generador del corpus sintético. Solo corre a pedido: `make corpus`.
+  corpus:
+    build: ../../data/synthetic
+    profiles: ["tools"]
+    volumes:
+      - ../../data/synthetic/output:/out
+
 volumes:
   pgdata:

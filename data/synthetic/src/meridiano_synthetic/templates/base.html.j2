@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <meta name="author" content="Distribuidora Meridiano S.A. (ficticia)">
+  <link rel="stylesheet" href="style.css">
+  <style>@page { @top-right { content: "{{ doc_id }}"; } }</style>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>

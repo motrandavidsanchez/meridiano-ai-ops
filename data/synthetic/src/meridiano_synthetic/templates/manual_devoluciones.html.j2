@@ -1,0 +1,40 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>{{ title }}</h1>
+<p class="meta">Área responsable: Soporte · Versión {{ version }} · Vigente desde el {{ effective | date_es }}</p>
+
+<h2>1. Alcance</h2>
+<p>Esta política establece las condiciones bajo las cuales {{ meridiano.name }} acepta devoluciones de mercadería vendida a clientes mayoristas, con o sin contrato marco. No cubre fallas de funcionamiento, que se tratan según la Política de garantías.</p>
+
+<h2>2. Condiciones generales</h2>
+<h3>2.1 Plazos</h3>
+<p>El plazo para solicitar una devolución se cuenta desde la fecha de entrega que figura en el remito firmado. Pasado ese plazo, Soporte no podrá iniciar el trámite. Los plazos varían según el tipo de producto:</p>
+<table>
+  <thead><tr><th>Tipo de producto</th><th class="num">Plazo para solicitar</th><th>Estado requerido</th><th>Cargo por reposición</th></tr></thead>
+  <tbody>
+    <tr><td>Herramientas eléctricas</td><td class="num">10 días corridos</td><td>Sin uso, embalaje original sellado</td><td>{{ restocking_fee }} % del valor neto</td></tr>
+    <tr><td>Herramientas manuales y medición</td><td class="num">30 días corridos</td><td>Sin uso</td><td>Sin cargo</td></tr>
+    <tr><td>Fijaciones y tornillería</td><td class="num">30 días corridos</td><td>Cajas cerradas y completas</td><td>Sin cargo</td></tr>
+    <tr><td>Elementos de protección personal</td><td class="num">15 días corridos</td><td>Sin uso, por razones de higiene</td><td>Sin cargo</td></tr>
+    <tr><td>Productos a pedido o importación especial</td><td class="num">No admiten devolución</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 Causas aceptadas</h3>
+<p>Se aceptan devoluciones por error de despacho (producto o cantidad distintos a los de la orden), daño en el transporte asentado en el remito, o arrepentimiento del cliente dentro de los plazos de la tabla anterior. En los dos primeros casos no se aplica cargo por reposición y el flete de retiro corre por cuenta de la empresa.</p>
+
+<h3>2.3 Exclusiones</h3>
+<p>No se aceptan devoluciones de productos cortados o fraccionados a medida, de mercadería con signos de uso o instalación, ni de pedidos cuyo remito no haya registrado el faltante o daño visible al momento de la entrega.</p>
+
+<h2>3. Procedimiento</h2>
+<h3>3.1 Solicitud</h3>
+<p>El cliente inicia el reclamo por el canal de Soporte indicando el número de remito, el código de los productos y la causa. Soporte verifica los plazos y las condiciones y, si corresponde, emite una autorización de devolución (RMA) con vigencia de 10 días corridos.</p>
+<h3>3.2 Retiro y control</h3>
+<p>Operaciones coordina el retiro o la recepción en depósito. El depósito controla el estado de la mercadería contra la RMA y registra el resultado. Si el estado no coincide con lo declarado, Soporte informa al cliente y la devolución puede rechazarse total o parcialmente.</p>
+<h3>3.3 Resolución</h3>
+<p>Aprobado el control, Finanzas emite una nota de crédito por el valor neto facturado, descontando el cargo por reposición cuando corresponda. La nota de crédito se aplica a la próxima factura o, a pedido del cliente con cuenta al día, se reintegra por transferencia dentro de los 15 días hábiles.</p>
+<p>Ningún reintegro puede superar el importe efectivamente facturado y cobrado por los productos devueltos.</p>
+
+<h2>4. Responsabilidades</h2>
+<p><strong>Soporte:</strong> recibir el reclamo, validar condiciones y emitir la RMA. <strong>Operaciones:</strong> retiro, recepción y control de la mercadería. <strong>Finanzas:</strong> emisión de la nota de crédito y, cuando corresponda, el reintegro.</p>
+{% endblock %}
