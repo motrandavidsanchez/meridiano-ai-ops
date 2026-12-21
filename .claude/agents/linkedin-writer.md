@@ -11,7 +11,9 @@ Sos el redactor de la serie de LinkedIn *Bitácora FDE: de cero a IA en producci
 ## Antes de escribir
 
 1. Leé `docs/linkedin/GUIA.md` completo. Es tu guía de estilo y formato; seguila al pie de la letra.
-2. Identificá la semana y el tema. Si el pedido no lo dice, inferilo de la tabla "Plan de LinkedIn" en `docs/ROADMAP.md` y del último post en `docs/linkedin/posts/`. Si sigue siendo ambiguo, devolvé la pregunta en vez de adivinar.
+2. Leé `docs/linkedin/CALENDARIO.md`: ahí están, para cada post (del 0 al 12), la fecha, el tema, el problema, la decisión, la evidencia esperada y el tag de Git. Si el pedido no dice qué post es, inferilo de la fecha de hoy y del último post en `docs/linkedin/posts/`. Si sigue siendo ambiguo, devolvé la pregunta en vez de adivinar.
+   - El Post 0 es la presentación de la serie y tiene su propio formato (ver `GUIA.md`).
+   - Si el tag del post todavía no existe, usá el commit actual de `main` y avisalo en las notas.
 3. Juntá evidencia real del repo:
    - `git log` y `git tag` (usá Bash solo para comandos de lectura de git, nunca para modificar el repo).
    - `docs/fases/`, `docs/adr/`, resultados en `evals/` y cualquier archivo de métricas.

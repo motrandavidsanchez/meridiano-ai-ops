@@ -160,7 +160,7 @@ meridiano-ai-ops/
 ├── .claude/ .cursor/    # subagentes por herramienta
 ├── docs/
 │   ├── ROADMAP.md       # este archivo: plan, decisiones y alcance
-│   ├── linkedin/        # guía de estilo y borradores de posts
+│   ├── linkedin/        # guía, calendario y borradores de posts (local, fuera de git)
 │   ├── adr/             # 0001-rls-vs-filtro-en-app.md, ...
 │   ├── fases/           # fase-1.md ... fase-4.md: objetivo, resultados, métricas
 │   └── DEPLOYMENT_NOTES.md
@@ -186,21 +186,8 @@ meridiano-ai-ops/
 
 ## Plan de LinkedIn
 
-Serie con nombre fijo, *Bitácora FDE: de cero a IA en producción*, contada a través de Distribuidora Meridiano. Un post por semana con la estructura problema → decisión → evidencia (un número, un GIF o un diagrama).
+Serie con nombre fijo, *Bitácora FDE: de cero a IA en producción*, contada a través de Distribuidora Meridiano. Un post por semana con la estructura problema → decisión → evidencia (un número, un GIF o un diagrama), más un Post 0 de presentación.
 
-| Semana | Tema del post | Evidencia |
-| --- | --- | --- |
-| 1 | Por qué el permiso vive en la base | Diagrama RLS + query desde dos roles |
-| 2 | Chunking de tablas: antes y después | Misma pregunta, respuesta mala vs. correcta |
-| 3 | Cierre Fase 1 | recall@5 BM25 vs vectorial vs híbrido; 0 fugas |
-| 4 | El agente propone, la persona aprueba | GIF del panel de aprobación |
-| 5 | Idempotencia: el reembolso que no se duplica | Test de reintento |
-| 6 | Cierre Fase 2 | Diagrama de arquitectura actualizado |
-| 7 | Inyección indirecta en un reclamo | Caso adversarial bloqueado |
-| 8 | ¿Se puede confiar en el juez LLM? | % de coincidencia con etiquetas manuales |
-| 9 | Cierre Fase 3 | PR bloqueado por la compuerta de CI |
-| 10 | GitOps on-prem con Argo CD | Diagrama de despliegue |
-| 11 | PII argentina: DNI, CUIT, CBU | Antes/después del enmascarado |
-| 12 | Cierre de la serie | Arquitectura completa + ROI con sensibilidad |
+Cada post apunta al tag de Git de su semana (`semana-NN`) o de su fase (`fase-N`), así el código que se ve es el de ese momento.
 
 Todo con datos sintéticos; nada del trabajo real.

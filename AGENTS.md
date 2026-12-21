@@ -8,7 +8,7 @@ Portfolio de aprendizaje orientado al rol de Forward Deployed Engineer. Se const
 
 - Plan completo, decisiones y alcance por fase: [`docs/ROADMAP.md`](docs/ROADMAP.md). Leelo antes de proponer arquitectura o cambiar el alcance.
 - Decisiones de arquitectura: `docs/adr/`. Detalle y resultados de cada fase: `docs/fases/`.
-- Material de LinkedIn: `docs/linkedin/`.
+- Material de LinkedIn: `docs/linkedin/` (calendario de posts en `CALENDARIO.md`, estilo en `GUIA.md`). Está fuera de git: existe solo en la máquina del autor.
 
 ## Reglas que no se negocian
 
@@ -33,7 +33,7 @@ Cualquier cambio que toque estas áreas tiene que preservarlas y, si es posible,
 
 - **Idioma:** código, identificadores, nombres de tablas y mensajes de log en inglés. Documentación, ADRs, commits y comunicación con el autor en español.
 - **Commits:** estilo Conventional Commits en español (`feat(search-api): agrega búsqueda híbrida con RRF`). Commits chicos y enfocados.
-- **Tags de fase:** `fase-1` … `fase-4` al cerrar cada fase; los posts de LinkedIn apuntan a esos tags.
+- **Tags:** `fase-1` … `fase-4` al cerrar cada fase y `semana-NN` (`semana-01`, `semana-02`, …) al mergear el trabajo de una semana que no cierra fase. Los posts de LinkedIn apuntan a esos tags.
 - **ADRs:** formato corto (contexto, decisión, alternativas, consecuencias) en `docs/adr/NNNN-titulo-en-kebab.md`. Toda decisión no trivial de arquitectura lleva su ADR.
 - **Python:** 3.12, `uv` para dependencias, `ruff` para lint y formato, `pytest` para tests, tipado con type hints.
 - **Comandos** (se crean en la semana 1): `make up`, `make seed`, `make test`, `make eval`. Si un comando no existe todavía, no lo inventes: revisá el `Makefile`.
