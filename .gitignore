@@ -27,3 +27,6 @@ dist/
 
 # Cuaderno de aprendizaje personal (lo escribe el subagente tutor)
 docs/aprendizaje/
+
+# Material de LinkedIn (calendario, guía y borradores): local, fuera del repo público
+docs/linkedin/
