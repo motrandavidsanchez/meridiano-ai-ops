@@ -35,5 +35,4 @@ make help    # el resto de los comandos
 - [Roadmap](docs/ROADMAP.md): plan completo, decisiones y alcance de cada fase.
 - [ADRs](docs/adr/): decisiones de arquitectura.
 - [Fase 1](docs/fases/fase-1.md): avance y resultados.
-- [Guía de los posts de LinkedIn](docs/linkedin/GUIA.md).
 - [AGENTS.md](AGENTS.md): cómo trabajan los agentes de código (Claude Code, Cursor) en este repo.
